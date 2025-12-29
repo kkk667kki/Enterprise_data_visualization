@@ -1,0 +1,100 @@
+# 数据库配置文件
+
+# PostgreSQL主数据库配置
+primary_database:
+  host: localhost
+  port: 5432
+  database: enterprise_dv
+  username: dv_user
+  password: dv_password
+  pool_size: 20
+  max_overflow: 30
+  pool_timeout: 30
+  pool_recycle: 3600
+  echo: false
+
+# 只读副本数据库配置
+readonly_database:
+  host: localhost
+  port: 5433
+  database: enterprise_dv_readonly
+  username: dv_readonly
+  password: dv_readonly_password
+  pool_size: 10
+  max_overflow: 20
+
+# 数据仓库配置
+data_warehouse:
+  host: localhost
+  port: 5432
+  database: enterprise_dwh
+  username: dwh_user
+  password: dwh_password
+  schema: public
+
+# 业务数据库连接配置
+source_databases:
+  # 销售系统数据库
+  sales_db:
+    type: postgresql
+    host: sales-db-server
+    port: 5432
+    database: sales_system
+    username: sales_user
+    password: sales_password
+    
+  # 财务系统数据库
+  finance_db:
+    type: postgresql
+    host: finance-db-server
+    port: 5432
+    database: finance_system
+    username: finance_user
+    password: finance_password
+    
+  # CRM系统数据库
+  crm_db:
+    type: mysql
+    host: crm-db-server
+    port: 3306
+    database: crm_system
+    username: crm_user
+    password: crm_password
+    
+  # ERP系统数据库
+  erp_db:
+    type: oracle
+    host: erp-db-server
+    port: 1521
+    database: erp_system
+    username: erp_user
+    password: erp_password
+
+# 连接池配置
+connection_pool:
+  pool_size: 10
+  max_overflow: 20
+  pool_timeout: 30
+  pool_recycle: 3600
+  pool_pre_ping: true
+
+# 查询优化配置
+query_optimization:
+  statement_timeout: 300000  # 5分钟
+  lock_timeout: 60000        # 1分钟
+  idle_in_transaction_session_timeout: 300000
+  
+# 备份配置
+backup:
+  enabled: true
+  schedule: "0 2 * * *"  # 每天凌晨2点
+  retention_days: 30
+  backup_path: "/var/backups/postgresql"
+  
+# 监控配置
+monitoring:
+  enabled: true
+  slow_query_threshold: 5000  # 5秒
+  log_statement: "all"
+  log_duration: true
+  log_min_duration_statement: 1000  # 1秒
